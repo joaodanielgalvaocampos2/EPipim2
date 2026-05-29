@@ -1,0 +1,39 @@
+﻿@page
+@model TeladeLoginModel
+@{
+    ViewData["Title"] = "Tela de Login";
+}
+
+<div style="margin-top: 80px;"></div>
+
+<!-- Conteúdo principal -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Fazer Login</h2>
+                    <p class="text-center text-muted">Entre com suas credenciais para continuar</p>
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" id="email" placeholder="seu@email.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input asp-for="Senha" type="password" class="form-control" id="senha" placeholder="********" required />
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-page="/TelaDeCadastro">Não tem conta? Cadastre-se</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,42 @@
+﻿@page
+<div style="margin-top: 80px;"></div>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 text-center">
+                <div class="card-body p-4">
+                    <h4 class="mb-3">Pagamento via PIX</h4>
+                    <p class="text-muted small">Escaneie o QR Code abaixo para pagar</p>            
+                    <div class="bg-light p-3 mb-4 d-inline-block border">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Pagamento Confirmado! Obrigado por comprar na EPI SafeStore, Receberá em breve um email com o codigo de rastreio." alt="QR Code PIX" />
+                    </div>
+
+                    <div class="mb-4 text-start">
+                        <label class="form-label fw-bold">Código Copia e Cola:</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-white" value="00020126330014br.gov.bcb.pix011112345678901" readonly id="pixCode">
+                            <button class="btn btn-outline-primary" type="button" onclick="copiarPix()">Copiar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a asp-page="/Confirmacao" class="btn btn-success btn-lg">Já realizei o pagamento</a>
+                        <a asp-page="/FinalizarCompra" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copiarPix() {
+        var copyText = document.getElementById("pixCode");
+        copyText.select();
+        document.execCommand("copy");
+        alert("Código PIX copiado!");
+    }
+</script>
+@model epi.Pages.PagamentoPIXModel
+@{
+}

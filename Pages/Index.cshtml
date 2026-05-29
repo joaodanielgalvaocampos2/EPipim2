@@ -1,0 +1,93 @@
+﻿@page
+@model epi.Pages.IndexModel
+@{
+    ViewData["Title"] = "Vitrine de Produtos";
+}
+
+@if (!string.IsNullOrEmpty(Model.EmailLogado) && Model.EmailLogado.ToLower() == "admin@ecommerce.com")
+{
+    <div class="container mt-3">
+        <div class="alert alert-dark d-flex justify-content-between align-items-center shadow-sm border-0" style="background-color: #212529; color: white;">
+            <div class="d-flex align-items-center">
+                <span class="me-2">⚡ Modo Administrador Ativo</span>
+                <small class="text-muted">(@Model.EmailLogado)</small>
+            </div>
+            <a href="/Admin" class="btn btn-warning btn-sm fw-bold px-3 text-dark">
+                ⚙️ Voltar para o Painel Admin
+            </a>
+        </div>
+    </div>
+}
+
+<div style="margin-top: 40px;"></div>
+
+<div class="container mb-5">
+    <h5 class="mb-4 text-center text-theme-adaptive">Marcas Parceiras</h5>
+    <div class="row g-3 justify-content-center">
+        <div class="col-4 col-md-2"><div class="card h-100 text-center p-2 shadow-sm border-0"><img src="/imagens.marcas/3m.png" alt="3M" class="img-fluid mx-auto d-block" style="max-height:60px;"></div></div>
+        <div class="col-4 col-md-2"><div class="card h-100 text-center p-2 shadow-sm border-0"><img src="/imagens.marcas/fenix.png" alt="Fenix EPI" class="img-fluid mx-auto d-block" style="max-height:60px;"></div></div>
+        <div class="col-4 col-md-2"><div class="card h-100 text-center p-2 shadow-sm border-0"><img src="/imagens.marcas/kalipso.png" alt="Kalipso" class="img-fluid mx-auto d-block" style="max-height:60px;"></div></div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="d-md-none mb-3">
+            <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCategorias">
+                Categorias
+            </button>
+        </div>
+
+        <aside class="col-md-3 d-none d-md-block">
+            <h5 class="mb-3">Categorias</h5>
+            <div class="list-group shadow-sm">
+                <a href="/Index" class="list-group-item list-group-item-action @(Model.CategoriaSelecionada == "Todos" ? "active" : "")">
+                    Todos os Produtos
+                </a>
+                @foreach (var cat in Model.ListaCategorias)
+                {
+                    <a href="/Index?categoria=@cat" class="list-group-item list-group-item-action @(Model.CategoriaSelecionada == cat ? "active" : "")">
+                        @cat
+                    </a>
+                }
+            </div>
+        </aside>
+
+        <main class="col-12 col-md-9">
+            <h5 class="mb-3">Produtos @(Model.CategoriaSelecionada != "Todos" ? "- " + Model.CategoriaSelecionada : "")</h5>
+            <div class="row g-4 mb-5">
+                @foreach (var produto in Model.Produtos)
+                {
+                    <div class="col-6 col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <a asp-page="/Teladecompra" asp-route-id="@produto.Id">
+                                <img src="@produto.ImagemUrl" class="card-img-top img-fluid" alt="@produto.Nome" style="height:220px; object-fit:contain; padding:15px;">
+                            </a>
+                            <div class="card-body">
+                                <h6 class="card-title text-truncate">@produto.Nome</h6>
+                                <p class="card-text fw-bold text-primary">@produto.Preco.ToString("C")</p>
+                                <a asp-page="/Teladecompra" asp-route-id="@produto.Id" class="btn btn-primary w-100">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasCategorias">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Categorias</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="list-group">
+            <a href="/Index" class="list-group-item list-group-item-action">Todos os Produtos</a>
+            @foreach (var cat in Model.ListaCategorias)
+            {
+                <a href="/Index?categoria=@cat" class="list-group-item list-group-item-action">@cat</a>
+            }
+        </div>
+    </div>
+</div>

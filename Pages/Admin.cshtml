@@ -1,0 +1,114 @@
+﻿@page
+@model epi.Pages.AdminModel
+@{
+    ViewData["Title"] = "Painel Administrativo";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Painel de Controle do Administrador</h2>
+        <div>
+            <a href="/Relatorios" class="btn btn-primary btn-sm me-2">📊 Ver Relatórios</a>
+            <a href="/Index" class="btn btn-outline-secondary btn-sm">Voltar para a Loja</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 fs-6">Cadastrar Novo EPI</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" asp-page="/Admin">
+                        <div class="mb-3">
+                            <label class="form-label font-monospace small">Nome do Produto</label>
+                            <input type="text" asp-for="NovoProduto.Nome" class="form-control" required placeholder="Ex: Óculos Incolor" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-monospace small">Categoria</label>
+                            <select asp-for="NovoProduto.Categoria" class="form-select">
+                                <option value="Capacetes">Capacetes</option>
+                                <option value="Luvas">Luvas</option>
+                                <option value="Botas">Botas</option>
+                                <option value="Mascaras">Máscaras</option>
+                                <option value="Oculos">Óculos</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-monospace small">Preço (R$)</label>
+                            <input type="number" step="0.01" asp-for="NovoProduto.Preco" class="form-control" required placeholder="0.00" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-monospace small">Quantidade em Estoque</label>
+                            <input type="number" asp-for="NovoProduto.Estoque" class="form-control" required placeholder="0" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-monospace small">URL da Imagem</label>
+                            <input type="text" asp-for="NovoProduto.ImagemUrl" class="form-control" value="/imagens/capacete.webp" />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2 font-weight-bold">Gravar no Sistema</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-secondary text-white py-3">
+                    <h5 class="mb-0 fs-6">Produtos Ativos</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">ID</th>
+                                    <th>Imagem</th>
+                                    <th>EPI</th>
+                                    <th>Categoria</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th class="text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.ListaProdutos != null && Model.ListaProdutos.Any())
+                                {
+                                    foreach (var produto in Model.ListaProdutos)
+                                    {
+                                        <tr>
+                                            <td class="ps-3 text-muted font-monospace">#@produto.Id</td>
+                                            <td><img src="@produto.ImagemUrl" onerror="this.src='https://placehold.co/40x40?text=EPI'" width="40" height="40" class="rounded border" style="object-fit: cover;" /></td>
+                                            <td class="fw-bold">@produto.Nome</td>
+                                            <td><span class="badge bg-light text-dark border">@produto.Categoria</span></td>
+                                            <td class="text-success fw-semibold">R$ @produto.Preco.ToString("N2")</td>
+                                            <td>
+                                                <span class="badge @(produto.Estoque <= 5 ? "bg-danger" : "bg-info")">
+                                                    @produto.Estoque un
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <form method="post" asp-page-handler="Excluir" asp-route-id="@produto.Id" onsubmit="return confirm('Tem certeza que deseja excluir o produto @produto.Nome?');" class="d-inline">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Excluir Produto">
+                                                        🗑️ Excluir
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">Nenhum produto cadastrado no arquivo JSON ainda.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

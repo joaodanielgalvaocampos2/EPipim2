@@ -1,0 +1,582 @@
+/* ====================================
+   SISTEMA DE ALTERNÂNCIA DE TEMA
+   Light Mode / Dark Mode
+   ==================================== */
+
+/* Variáveis CSS - Modo Claro (Padrão) */
+:root {
+    /* Cores Primárias */
+    --primary-color: #ff6600;
+    --primary-dark: #e65c00;
+    --primary-light: #ff9933;
+    --primary-lighter: #fff1e6;
+
+    /* Cores Neutras */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f7f6;
+    --bg-tertiary: #f0f0f0;
+
+    /* Texto */
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --text-tertiary: #999999;
+    --text-light: #ffffff;
+
+    /* Componentes */
+    --navbar-bg: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+    --navbar-text: #ffffff;
+    --navbar-hover: rgba(255, 255, 255, 0.1);
+
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: rgba(0, 0, 0, 0.1);
+
+    --footer-bg: #1a1a1a;
+    --footer-text: #ffffff;
+    --footer-border: #ff6600;
+
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+    --input-text: #1a1a1a;
+    --input-placeholder: #999999;
+
+    --button-bg: #ff6600;
+    --button-text: #ffffff;
+    --button-hover-bg: #e65c00;
+
+    --list-item-bg: transparent;
+    --list-item-text: #555;
+    --list-item-hover-bg: #fff1e6;
+    --list-item-hover-text: #ff6600;
+    --list-item-active-bg: #ff6600;
+    --list-item-active-text: #ffffff;
+
+    --border-color: #e0e0e0;
+    --border-light: rgba(0, 0, 0, 0.05);
+
+    /* Efeitos */
+    --transition-speed: 0.3s;
+    --transition-timing: ease-in-out;
+
+    /* Accessibility */
+    --focus-color: #ff6600;
+    --focus-shadow: rgba(255, 102, 0, 0.25);
+}
+
+/* Variáveis CSS - Modo Escuro */
+html[data-theme="dark"] {
+    /* Cores Primárias */
+    --primary-color: #ff8533;
+    --primary-dark: #ff6600;
+    --primary-light: #ffaa44;
+    --primary-lighter: #1a1a1a;
+
+    /* Cores Neutras */
+    --bg-primary: #0d0d0d;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+
+    /* Texto */
+    --text-primary: #f5f5f5;
+    --text-secondary: #c0c0c0;
+    --text-tertiary: #888888;
+    --text-light: #ffffff;
+
+    /* Componentes */
+    --navbar-bg: linear-gradient(135deg, #cc5500 0%, #cc6600 100%);
+    --navbar-text: #f5f5f5;
+    --navbar-hover: rgba(255, 255, 255, 0.1);
+
+    --card-bg: #1a1a1a;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: rgba(255, 102, 0, 0.2);
+
+    --footer-bg: #0d0d0d;
+    --footer-text: #f5f5f5;
+    --footer-border: #ff6600;
+
+    --input-bg: #2a2a2a;
+    --input-border: #444444;
+    --input-text: #f5f5f5;
+    --input-placeholder: #888888;
+
+    --button-bg: #ff6600;
+    --button-text: #ffffff;
+    --button-hover-bg: #e65c00;
+
+    --list-item-bg: transparent;
+    --list-item-text: #c0c0c0;
+    --list-item-hover-bg: #2a2a2a;
+    --list-item-hover-text: #ff8533;
+    --list-item-active-bg: #ff6600;
+    --list-item-active-text: #ffffff;
+
+    --border-color: #444444;
+    --border-light: rgba(255, 255, 255, 0.1);
+
+    /* Efeitos */
+    --transition-speed: 0.3s;
+    --transition-timing: ease-in-out;
+
+    /* Accessibility */
+    --focus-color: #ff8533;
+    --focus-shadow: rgba(255, 102, 0, 0.5);
+}
+
+/* Suporte a preferência do sistema (media query) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        /* Cores Primárias */
+        --primary-color: #ff8533;
+        --primary-dark: #ff6600;
+        --primary-light: #ffaa44;
+        --primary-lighter: #1a1a1a;
+
+        /* Cores Neutras */
+        --bg-primary: #0d0d0d;
+        --bg-secondary: #1a1a1a;
+        --bg-tertiary: #2a2a2a;
+
+        /* Texto */
+        --text-primary: #f5f5f5;
+        --text-secondary: #c0c0c0;
+        --text-tertiary: #888888;
+        --text-light: #ffffff;
+
+        /* Componentes */
+        --navbar-bg: linear-gradient(135deg, #cc5500 0%, #cc6600 100%);
+        --navbar-text: #f5f5f5;
+        --navbar-hover: rgba(255, 255, 255, 0.1);
+
+        --card-bg: #1a1a1a;
+        --card-shadow: rgba(0, 0, 0, 0.3);
+        --card-shadow-hover: rgba(255, 102, 0, 0.2);
+
+        --footer-bg: #0d0d0d;
+        --footer-text: #f5f5f5;
+        --footer-border: #ff6600;
+
+        --input-bg: #2a2a2a;
+        --input-border: #444444;
+        --input-text: #f5f5f5;
+        --input-placeholder: #888888;
+
+        --button-bg: #ff6600;
+        --button-text: #ffffff;
+        --button-hover-bg: #e65c00;
+
+        --list-item-bg: transparent;
+        --list-item-text: #c0c0c0;
+        --list-item-hover-bg: #2a2a2a;
+        --list-item-hover-text: #ff8533;
+        --list-item-active-bg: #ff6600;
+        --list-item-active-text: #ffffff;
+
+        --border-color: #444444;
+        --border-light: rgba(255, 255, 255, 0.1);
+
+        /* Efeitos */
+        --transition-speed: 0.3s;
+        --transition-timing: ease-in-out;
+
+        /* Accessibility */
+        --focus-color: #ff8533;
+        --focus-shadow: rgba(255, 102, 0, 0.5);
+    }
+}
+
+/* ====================================
+   TRANSIÇÃO SUAVE ENTRE TEMAS
+   ==================================== */
+
+html {
+    color-scheme: light;
+    transition: background-color var(--transition-speed) var(--transition-timing),
+                color var(--transition-speed) var(--transition-timing);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Desabilitar transições durante carregamento */
+html.no-transition,
+html.no-transition *,
+html.no-transition *:before,
+html.no-transition *:after {
+    transition: none !important;
+}
+
+body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed) var(--transition-timing),
+                color var(--transition-speed) var(--transition-timing);
+}
+
+/* ====================================
+   COMPONENTES COM TEMA
+   ==================================== */
+
+/* Navbar */
+.navbar {
+    background: var(--navbar-bg) !important;
+    color: var(--navbar-text);
+}
+
+.navbar-brand {
+    color: var(--navbar-text) !important;
+}
+
+.nav-link {
+    color: var(--navbar-text) !important;
+    transition: color var(--transition-speed) var(--transition-timing);
+}
+
+.nav-link:hover {
+    color: var(--text-light) !important;
+}
+
+.navbar .form-control {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-text);
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.navbar .form-control::placeholder {
+    color: var(--input-placeholder);
+}
+
+.navbar .form-control:focus {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem var(--focus-shadow);
+}
+
+/* Botão de Alternância de Tema */
+.theme-toggler {
+    background-color: transparent;
+    border: 2px solid var(--navbar-text);
+    color: var(--navbar-text);
+    padding: 6px 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all var(--transition-speed) var(--transition-timing);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.theme-toggler:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.theme-toggler:active {
+    transform: scale(0.95);
+}
+
+.theme-toggler i {
+    transition: transform var(--transition-speed) var(--transition-timing);
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color) !important;
+    box-shadow: 0 4px 6px var(--card-shadow) !important;
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.card:hover {
+    box-shadow: 0 15px 30px var(--card-shadow-hover) !important;
+}
+
+/* Botões */
+.btn-primary {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+    border-color: var(--button-bg) !important;
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--button-hover-bg) !important;
+    border-color: var(--button-hover-bg) !important;
+    box-shadow: 0 0 0 0.25rem var(--focus-shadow);
+}
+
+.btn-outline-light {
+    border-color: var(--navbar-text);
+    color: var(--navbar-text);
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--navbar-text);
+    border-color: var(--navbar-text);
+    color: var(--navbar-bg);
+}
+
+/* Lista de Itens */
+.list-group-item {
+    background-color: var(--list-item-bg);
+    color: var(--list-item-text);
+    border-color: var(--border-color) !important;
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.list-group-item.active {
+    background-color: var(--list-item-active-bg) !important;
+    color: var(--list-item-active-text) !important;
+    border-color: var(--list-item-active-bg) !important;
+    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);
+}
+
+.list-group-item-action {
+    color: var(--list-item-text);
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.list-group-item-action:hover:not(.active) {
+    background-color: var(--list-item-hover-bg);
+    color: var(--list-item-hover-text);
+}
+
+/* Footer */
+footer {
+    background-color: var(--footer-bg) !important;
+    color: var(--footer-text);
+    border-top-color: var(--footer-border);
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+footer p {
+    color: var(--footer-text);
+}
+
+/* Input/Form */
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--input-border);
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.form-control::placeholder,
+.form-select::placeholder {
+    color: var(--input-placeholder);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem var(--focus-shadow);
+}
+
+/* Labels */
+label {
+    color: var(--text-primary);
+    transition: color var(--transition-speed) var(--transition-timing);
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    transition: color var(--transition-speed) var(--transition-timing);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Tables */
+table {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+thead {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+tbody tr {
+    border-color: var(--border-light);
+}
+
+tbody tr:hover {
+    background-color: var(--bg-tertiary);
+}
+
+/* Offcanvas (Menu Mobile) */
+.offcanvas {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color);
+}
+
+.offcanvas-header {
+    border-bottom-color: var(--border-color);
+}
+
+/* Badge */
+.badge {
+    background-color: var(--primary-color);
+    color: var(--button-text);
+}
+
+/* Alert */
+.alert {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Tooltip e Popover */
+.tooltip-inner {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.bs-tooltip-top .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before {
+    border-top-color: var(--text-primary);
+}
+
+/* ====================================
+   CLASSES CUSTOMIZADAS PARA TEMA
+   ==================================== */
+
+/* Texto que deve ser branco em modo escuro */
+.text-theme-adaptive {
+    color: var(--text-secondary);
+    transition: color var(--transition-speed) var(--transition-timing);
+}
+
+html[data-theme="dark"] .text-theme-adaptive {
+    color: #ffffff !important;
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ====================================
+   SCROLL BAR STYLING
+   ==================================== */
+
+/* Webkit Browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Firefox */
+* {
+    scrollbar-color: var(--primary-color) var(--bg-secondary);
+    scrollbar-width: thin;
+}
+
+/* ====================================
+   SIDEBAR MOBILE STYLING
+   ==================================== */
+
+/* Sidebar mobile com fundo cinza */
+.sidebar-mobile {
+    background-color: var(--bg-secondary) !important;
+}
+
+.sidebar-mobile .offcanvas-header {
+    background-color: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-mobile .offcanvas-title {
+    color: var(--text-primary) !important;
+}
+
+.sidebar-mobile .btn-close {
+    color: var(--text-primary) !important;
+}
+
+.sidebar-mobile .nav-link {
+    color: var(--text-primary) !important;
+    padding: 10px 0;
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.sidebar-mobile .nav-link:hover {
+    color: var(--primary-color) !important;
+    padding-left: 5px;
+}
+
+.sidebar-mobile .form-control {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-text);
+}
+
+/* ====================================
+   TEMA BOTÃO MOBILE
+   ==================================== */
+
+.theme-toggler-mobile {
+    background-color: transparent;
+    border: 2px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-speed) var(--transition-timing);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.theme-toggler-mobile:hover {
+    background-color: var(--list-item-hover-bg);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.theme-toggler-mobile i {
+    transition: transform var(--transition-speed) var(--transition-timing);
+}
+
+.theme-label-mobile {
+    font-weight: 500;
+}

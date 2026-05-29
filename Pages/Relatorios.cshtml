@@ -1,0 +1,97 @@
+﻿@page
+@model epi.Pages.RelatoriosModel
+@{
+    ViewData["Title"] = "Relatórios de Vendas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📊 Relatórios e Indicadores Financeiros</h2>
+        <div>
+            <a href="/Admin" class="btn btn-secondary btn-sm me-2">Painel Admin</a>
+            <a href="/Index" class="btn btn-outline-dark btn-sm">Ir para a Loja</a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-success text-white text-center p-4">
+                <h6 class="text-uppercase small font-weight-bold">Faturamento Total Acumulado</h6>
+                <h2 class="display-6 fw-bold">@Model.FaturamentoTotal.ToString("C")</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h5 class="card-title text-muted mb-3">Vendas Diárias (Últimos Dias)</h5>
+                <div style="height: 300px;">
+                    <canvas id="graficoDiario"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h5 class="card-title text-muted mb-3">Faturamento Mensal</h5>
+                <div style="height: 300px;">
+                    <canvas id="graficoMensal"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Captura os dados processados vindos do C#
+    const labelsDias = @Html.Raw(Model.DadosDiasJson);
+    const valoresDias = @Html.Raw(Model.ValoresDiasJson);
+
+    const labelsMeses = @Html.Raw(Model.DadosMesesJson);
+    const valoresMeses = @Html.Raw(Model.ValoresMesesJson);
+
+    // 📊 Configuração do Gráfico Diário
+    const ctxDiario = document.getElementById('graficoDiario').getContext('2d');
+    new Chart(ctxDiario, {
+    type: 'line',
+    data: {
+    labels: labelsDias,
+    datasets: [{
+    label: 'Faturamento por Dia (R$)',
+    data: valoresDias,
+    borderColor: '#198754',
+    backgroundColor: 'rgba(25, 135, 84, 0.1)',
+    borderWidth: 3,
+    fill: true,
+    tension: 0.3
+    }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false
+    }
+    });
+
+    // 📊 Configuração do Gráfico Mensal
+    const ctxMensal = document.getElementById('graficoMensal').getContext('2d');
+    new Chart(ctxMensal, {
+    type: 'bar',
+    data: {
+    labels: labelsMeses,
+    datasets: [{
+    label: 'Faturamento Mensal (R$)',
+    data: valoresMeses,
+    backgroundColor: '#0d6efd',
+    borderColor: '#0b5ed7',
+    borderWidth: 1
+    }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false
+    }
+    });
+</script>

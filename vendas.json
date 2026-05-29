@@ -1,0 +1,79 @@
+[
+  {
+    "DataVenda": "2026-05-23T14:27:11.613115-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 120.00
+  },
+  {
+    "DataVenda": "2026-05-23T14:33:05.5784233-03:00",
+    "ProdutoId": 2,
+    "NomeProduto": "Luvas de Prote\u00E7\u00E3o",
+    "Quantidade": 1,
+    "ValorTotal": 45.00
+  },
+  {
+    "DataVenda": "2026-05-23T14:34:25.6732416-03:00",
+    "ProdutoId": 2,
+    "NomeProduto": "Luvas de Prote\u00E7\u00E3o",
+    "Quantidade": 3,
+    "ValorTotal": 135.00
+  },
+  {
+    "DataVenda": "2026-05-23T14:35:37.4219814-03:00",
+    "ProdutoId": 2,
+    "NomeProduto": "Luvas de Prote\u00E7\u00E3o",
+    "Quantidade": 1,
+    "ValorTotal": 45.00
+  },
+  {
+    "DataVenda": "2026-05-23T14:52:31.5684938-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T14:52:36.1275976-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T15:08:59.453078-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T15:09:05.2692102-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T15:12:10.6385644-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T15:12:17.0224394-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  },
+  {
+    "DataVenda": "2026-05-23T15:29:32.1963943-03:00",
+    "ProdutoId": 1,
+    "NomeProduto": "Capacete de Seguran\u00E7a",
+    "Quantidade": 1,
+    "ValorTotal": 75.00
+  }
+]

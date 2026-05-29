@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Capacete de Seguran\u00E7a",
+    "Preco": 75.00,
+    "ImagemUrl": "/imagens/capacete.webp",
+    "Categoria": "Capacete",
+    "Estoque": 7,
+    "Descricao": "",
+    "Codigo": ""
+  },
+  {
+    "Id": 2,
+    "Nome": "Luvas de Prote\u00E7\u00E3o",
+    "Preco": 20.00,
+    "ImagemUrl": "/imagens/luvas .jpeg",
+    "Categoria": "Luvas",
+    "Estoque": 12,
+    "Descricao": "",
+    "Codigo": ""
+  },
+  {
+    "Id": 3,
+    "Nome": "Bota de Seguran\u00E7a",
+    "Preco": 85.00,
+    "ImagemUrl": "/imagens/botas .jpeg",
+    "Categoria": "Botas",
+    "Estoque": 18,
+    "Descricao": "",
+    "Codigo": ""
+  }
+]

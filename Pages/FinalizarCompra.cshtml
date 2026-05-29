@@ -1,0 +1,92 @@
+﻿@page
+@model FinalizarCompraModel
+@{
+    ViewData["Title"] = "Finalizar Compra";
+}
+
+<div style="margin-top: 80px;"></div>
+
+<div class="container my-5">
+    <form method="post">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100 border-0">
+                    <div class="card-body">
+                        <h4 class="mb-3">Endereço de Entrega</h4>
+                        <div class="mb-3">
+                            <label asp-for="Cep" class="form-label">CEP *</label>
+                            <input asp-for="Cep" class="form-control" placeholder="00000-000" required />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-9 mb-3">
+                                <label asp-for="Rua" class="form-label">Rua *</label>
+                                <input asp-for="Rua" class="form-control" required />
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Numero" class="form-label">Nº *</label>
+                                <input asp-for="Numero" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Bairro" class="form-label">Bairro *</label>
+                            <input asp-for="Bairro" class="form-control" required />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label asp-for="Cidade" class="form-label">Cidade *</label>
+                                <input asp-for="Cidade" class="form-control" required />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Estado" class="form-label">Estado *</label>
+                                <select asp-for="Estado" class="form-select" required>
+                                    <option value="">...</option>
+                                    <option value="SP">SP</option>
+                                    <option value="RJ">RJ</option>
+                                    <option value="MG">MG</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-body">
+                        <h4 class="mb-3">Forma de Pagamento</h4>
+                        <div class="form-check mb-2">
+                            <input asp-for="FormaPagamento" class="form-check-input" type="radio" value="Credito" id="credito" checked />
+                            <label class="form-check-label" for="credito">Cartão de Crédito</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input asp-for="FormaPagamento" class="form-check-input" type="radio" value="Pix" id="pix" />
+                            <label class="form-check-label" for="pix">PIX</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h4 class="mb-3">Resumo do Pedido</h4>
+                        <ul class="list-group list-group-flush mb-3">
+                            @foreach (var item in Model.ItensCarrinho)
+                            {
+                                <li class="list-group-item d-flex justify-content-between px-0">
+                                    <span>@item.Quantidade x @item.Nome</span>
+                                    <span>@((item.Preco * item.Quantidade).ToString("C"))</span>
+                                </li>
+                            }
+                            <li class="list-group-item d-flex justify-content-between px-0 fw-bold fs-5 text-success">
+                                <span>Total</span>
+                                <span>@Model.TotalPedido.ToString("C")</span>
+                            </li>
+                        </ul>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Confirmar e Finalizar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

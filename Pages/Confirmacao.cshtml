@@ -1,0 +1,60 @@
+﻿@page
+<div style="margin-top: 100px;"></div>
+<div class="container my-5 text-center">
+    <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+    </div>
+    
+    <h2 class="fw-bold">Pagamento Confirmado!</h2>
+    <p class="text-muted">Seu pedido #@Random.Shared.Next(1000, 9999) foi aprovado com sucesso.</p>
+
+    <div class="card shadow-sm border-0 my-5 mx-auto" style="max-width: 700px; border-radius: 15px;">
+        <div class="card-body p-4">
+            <h5 class="text-start mb-4"><i class="bi bi-truck me-2"></i>Status do seu EPI:</h5>
+            
+            <div class="d-flex justify-content-between position-relative mb-5">
+
+                <div style="position: absolute; top: 15px; left: 5%; right: 5%; height: 3px; background: #e9ecef; z-index: 0;"></div>
+
+                <div style="position: absolute; top: 15px; left: 5%; width: 45%; height: 3px; background: #198754; z-index: 0;"></div>
+
+                <div class="text-center" style="z-index: 1; width: 20%;">
+                    <div class="bg-success text-white rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <p class="small mt-2 fw-bold">Pedido<br>Recebido</p>
+                </div>
+
+                <div class="text-center" style="z-index: 1; width: 20%;">
+                    <div class="bg-success text-white rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <p class="small mt-2 fw-bold">Pagamento<br>Aprovado</p>
+                </div>
+
+                <div class="text-center" style="z-index: 1; width: 20%;">
+                    <div class="bg-white text-muted border border-2 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <p class="small mt-2">Em<br>Separação</p>
+                </div>
+
+                <div class="text-center" style="z-index: 1; width: 20%;">
+                    <div class="bg-white text-muted border border-2 rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <p class="small mt-2">Em<br>Trânsito</p>
+                </div>
+            </div>
+
+            <div class="alert alert-success mt-4 text-start border-0 shadow-sm" style="background-color: #f0fff4;">
+                <i class="bi bi-calendar-event me-2"></i>
+                Previsão de chegada: <strong>@DateTime.Now.AddDays(7).ToString("dd/MM/yyyy")</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a asp-page="/Index" class="btn btn-primary btn-lg px-5 border-0 shadow" style="background-color: #0d6efd;">Voltar para o Início</a>
+    </div>
+</div>

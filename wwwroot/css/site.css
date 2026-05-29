@@ -1,0 +1,71 @@
+
+/* ====================================
+   ESTILOS ESPECÍFICOS DO PROJETO
+   (Complementam as variáveis de tema)
+   ==================================== */
+
+.container.my-5:first-of-type {
+    margin-top: 20px !important; 
+    margin-bottom: 30px !important; 
+}
+
+.marcas-card img {
+    max-height: 80px !important; 
+    width: auto;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Navbar - já estilizada em theme.css, mas pode adicionar customizações específicas */
+.navbar .form-control {
+    border-radius: 50px;
+    padding-left: 20px;
+}
+
+/* Cards customizadas */
+.card {
+    border-radius: 16px !important;
+}
+
+.card-img-top {
+    padding: 20px;
+    border-radius: 25px;
+}
+
+/* Botões - estilos adicionais */
+.btn-primary {
+    border-radius: 50px !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Listas */
+.list-group-item {
+    margin-bottom: 5px;
+    border-radius: 10px !important;
+    font-weight: 500;
+}
+
+.list-group-item-action {
+    padding: 12px 20px !important;
+    margin-bottom: 4px !important;
+    border-radius: 10px !important;
+    font-weight: 500;
+    transition: all var(--transition-speed) var(--transition-timing);
+}
+
+.list-group-item-action:hover:not(.active) {
+    transform: translateX(5px);
+}
+
+/* Grid layout */
+main.container {
+    padding-bottom: 80px !important; 
+}
+
+.row.g-4 {
+    row-gap: 30px;
+}
+

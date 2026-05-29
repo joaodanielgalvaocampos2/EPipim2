@@ -1,0 +1,58 @@
+﻿@page
+@model epi.Pages.TeladecompraModel
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<div style="margin-top: 80px;"></div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6 text-center">
+            @if (!string.IsNullOrEmpty(Model.Produto?.ImagemUrl))
+            {
+                <img src="@Model.Produto.ImagemUrl" alt="@Model.Produto.Nome"
+                     class="img-fluid rounded shadow" style="max-height: 400px;">
+            }
+            else
+            {
+                <div class="p-5 bg-light border">Imagem não encontrada</div>
+            }
+        </div>
+
+        <div class="col-md-6">
+            <form method="post" asp-page-handler="AdicionarCarrinho" asp-route-id="@Model.Produto.Id">
+
+                <input type="hidden" name="id" value="@Model.Produto.Id" />
+                <h2>@Model.Produto.Nome</h2>
+                <p class="text-success fw-bold">@(Model.Produto.Estoque > 0 ? "Em estoque" : "Indisponível")</p>
+    
+                <h3 class="text-primary">@Model.Produto.Preco.ToString("C")</h3>
+                <p class="text-theme-adaptive">à vista ou em até 12x sem juros</p>
+                <p><strong>@Model.Produto.Estoque unidade(s) disponível(is)</strong></p>
+
+                <div class="d-flex align-items-center mb-3">
+                    <label for="quantidade" class="me-2">Quantidade:</label>
+                    <input type="number" name="quantidade" id="quantidade" class="form-control w-25"
+                           value="1" min="1" max="@Model.Produto.Estoque">
+                </div>
+
+                <div class="d-grid gap-2 mt-3">
+                    <button type="submit" class="btn btn-success btn-lg">Comprar Agora</button>
+                    <button type="submit" class="btn btn-outline-secondary">Adicionar ao carrinho</button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            <h5>Descrição do Produto</h5>
+            <p>@Model.Produto.Descricao</p>
+
+            <ul class="list-unstyled">
+                <li><strong>Código do Produto:</strong> @Model.Produto.Codigo</li>
+                <li><strong>Categoria:</strong> @Model.Produto.Categoria</li>
+                <li><strong>Disponibilidade:</strong> @(Model.Produto.Estoque > 0 ? "Disponível" : "Esgotado")</li>
+            </ul>
+        </div>
+    </div>
+</div>

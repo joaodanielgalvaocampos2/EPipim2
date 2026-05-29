@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Sistema de Temas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #ff6600;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #666;
+            margin-top: 20px;
+        }
+        .test-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #ff6600;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .test-item code {
+            background: #333;
+            color: #0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.pass {
+            background: #4caf50;
+            color: white;
+        }
+        .status.fail {
+            background: #f44336;
+            color: white;
+        }
+        .status.info {
+            background: #2196f3;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎨 Sistema de Alternância de Tema - Checklist de Testes</h1>
+
+        <h2>✅ Testes de Funcionalidade</h2>
+
+        <div class="test-item">
+            <strong>1. Botão de Alternância Visível</strong>
+            <span class="status info">Manual</span>
+            <p>Verifique se o botão com ícone de lua/sol está visível no navbar (canto superior direito em Desktop)</p>
+        </div>
+
+        <div class="test-item">
+            <strong>2. Alternância de Tema ao Clicar</strong>
+            <span class="status info">Manual</span>
+            <p>Clique no botão de tema e verifique se:</p>
+            <ul>
+                <li>O ícone muda (lua ↔ sol)</li>
+                <li>As cores mudam suavemente para modo escuro/claro</li>
+                <li>A label muda (Escuro ↔ Claro)</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>3. Persistência Entre Páginas</strong>
+            <span class="status info">Manual</span>
+            <p>Com o tema escuro ativo:</p>
+            <ul>
+                <li>Clique em diferentes páginas (Carrinho, Login, etc)</li>
+                <li>Verifique que o tema escuro é mantido</li>
+                <li>Recarregue a página (F5) e confirme que o tema persiste</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>4. Persistência em localStorage</strong>
+            <span class="status info">Dev Tools</span>
+            <p>Abra a aba "Application" → "Local Storage" nos Dev Tools (F12)</p>
+            <ul>
+                <li>Procure pela chave: <code>epi-safest ore-theme</code></li>
+                <li>Verifique que o valor é <code>light</code> ou <code>dark</code></li>
+                <li>Altere o tema e confirme que o valor muda</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>5. Preferência do Sistema</strong>
+            <span class="status info">Manual</span>
+            <p>Teste a detecção automática de tema do sistema:</p>
+            <ul>
+                <li>Abra Dev Tools (F12) → Application → Local Storage</li>
+                <li>Delete a entrada <code>epi-safest ore-theme</code></li>
+                <li>Recarregue a página</li>
+                <li>O tema deve ser detectado de acordo com a preferência do seu sistema (Configurações → Temas)</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>6. Sem Flash ao Carregar</strong>
+            <span class="status info">Visual</span>
+            <p>Recarregue a página várias vezes</p>
+            <ul>
+                <li>Não deve haver "flash" de cor branca antes de aplicar o tema escuro</li>
+                <li>A página deve renderizar imediatamente com o tema correto</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Testes de Responsividade</h2>
+
+        <div class="test-item">
+            <strong>7. Mobile - Label do Botão</strong>
+            <span class="status info">Dev Tools</span>
+            <p>Ative a visualização responsiva (F12 → Device Toolbar)</p>
+            <ul>
+                <li>Em <strong>Desktop</strong>: botão exibe "Escuro" ou "Claro"</li>
+                <li>Em <strong>Mobile</strong>: só exibe ícone (label oculto)</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>8. Tema no Menu Mobile</strong>
+            <span class="status info">Manual</span>
+            <p>Em dispositivo mobile:</p>
+            <ul>
+                <li>Abra o menu hamburger</li>
+                <li>Verifique que o tema escuro/claro é aplicado ao menu</li>
+                <li>Clique no botão de tema dentro do menu</li>
+                <li>Verifique se o menu também é atualizado</li>
+            </ul>
+        </div>
+
+        <h2>🌈 Testes Visuais de Componentes</h2>
+
+        <div class="test-item">
+            <strong>9. Navbar</strong>
+            <span class="status info">Visual</span>
+            <p>Verifique que a barra de navegação:</p>
+            <ul>
+                <li><strong>Modo Claro:</strong> Gradiente laranja com texto branco</li>
+                <li><strong>Modo Escuro:</strong> Gradiente laranja mais escuro com texto claro</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>10. Cards (Produtos)</strong>
+            <span class="status info">Visual</span>
+            <p>Verifique que os cards:</p>
+            <ul>
+                <li><strong>Modo Claro:</strong> Fundo branco com sombra leve</li>
+                <li><strong>Modo Escuro:</strong> Fundo escuro com sombra apropriada</li>
+                <li>Texto é legível em ambos os modos</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>11. Footer</strong>
+            <span class="status info">Visual</span>
+            <p>Verifique que o footer:</p>
+            <ul>
+                <li><strong>Modo Claro:</strong> Fundo escuro com texto branco</li>
+                <li><strong>Modo Escuro:</strong> Fundo muito escuro com texto claro</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>12. Botões</strong>
+            <span class="status info">Visual</span>
+            <p>Verifique que os botões primários:</p>
+            <ul>
+                <li>Mantêm a cor laranja em ambos os temas</li>
+                <li>O hover funciona corretamente</li>
+                <li>Texto é sempre legível</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>13. Inputs/Forms</strong>
+            <span class="status info">Visual</span>
+            <p>Verifique que os campos de entrada:</p>
+            <ul>
+                <li><strong>Modo Claro:</strong> Fundo branco com borda cinza</li>
+                <li><strong>Modo Escuro:</strong> Fundo escuro com borda clara</li>
+                <li>Placeholder é visível em ambos</li>
+            </ul>
+        </div>
+
+        <h2>🔧 Testes de Código</h2>
+
+        <div class="test-item">
+            <strong>14. API JavaScript Disponível</strong>
+            <span class="status info">Dev Tools Console</span>
+            <p>No console (F12), teste:</p>
+            <pre><code>
+// Deve exibir a classe ThemeSwitcher
+window.themeSwitcher
+
+// Deve retornar o tema atual
+window.themeSwitcher.getCurrentTheme()
+
+// Deve retornar true ou false
+window.themeSwitcher.isDarkMode()
+window.themeSwitcher.isLightMode()
+
+// Deve alternar o tema
+window.themeSwitcher.toggleTheme()
+
+// Deve definir tema específico
+window.themeSwitcher.setTheme('dark')
+            </code></pre>
+        </div>
+
+        <div class="test-item">
+            <strong>15. Evento Customizado de Tema</strong>
+            <span class="status info">Dev Tools Console</span>
+            <p>No console, execute:</p>
+            <pre><code>
+document.addEventListener('themechange', (e) => {
+    console.log('Tema alterado para:', e.detail.theme);
+});
+
+// Agora altere o tema no botão
+// Você deve ver a mensagem no console
+            </code></pre>
+        </div>
+
+        <h2>🚀 Testes de Performance</h2>
+
+        <div class="test-item">
+            <strong>16. Sem Flash e Performance</strong>
+            <span class="status info">Dev Tools Performance</span>
+            <p>Abra Performance tab (F12):</p>
+            <ul>
+                <li>Registre o carregamento da página</li>
+                <li>Verifique que há apenas <strong>um</strong> atributo <code>data-theme</code> aplicado</li>
+                <li>Não deve haver "style recalculations" excessivas</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <strong>17. Transições Suaves</strong>
+            <span class="status info">Manual</span>
+            <p>Clique no botão de tema e observe:</p>
+            <ul>
+                <li>As transições devem durar ~0.3s</li>
+                <li>Todas as cores devem mudar suavemente</li>
+                <li>Não deve haver "saltos" de cor</li>
+            </ul>
+        </div>
+
+        <h2>📋 Checklist Final</h2>
+
+        <div class="test-item" style="background: #e8f5e9; border-left-color: #4caf50;">
+            <p>☐ Botão de tema aparece no navbar</p>
+            <p>☐ Alternância funciona e muda cores</p>
+            <p>☐ Tema persiste após recarregar página</p>
+            <p>☐ Tema persiste em localStorage</p>
+            <p>☐ Preferência do sistema é detectada</p>
+            <p>☐ Sem flash ao carregar</p>
+            <p>☐ Responsivo em mobile</p>
+            <p>☐ Todos os componentes mudam com o tema</p>
+            <p>☐ Texto legível em ambos os temas</p>
+            <p>☐ API JavaScript funciona</p>
+            <p>☐ Evento customizado funciona</p>
+            <p>☐ Transições são suaves</p>
+            <p>☐ Sem problemas de performance</p>
+        </div>
+    </div>
+
+    <script>
+        // Exemplo de uso da API
+        if (typeof window.themeSwitcher !== 'undefined') {
+            console.log('Theme Switcher carregado com sucesso!');
+            console.log('Tema atual:', window.themeSwitcher.getCurrentTheme());
+        }
+    </script>
+</body>
+</html>
